@@ -3,11 +3,11 @@ using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
 
-public enum Team
-{
-    Blue = 0,
-    Purple = 1
-}
+//public enum Team
+//{
+//    Blue = 0,
+//    Purple = 1
+//}
 
 public class AgentSoccer : Agent
 {

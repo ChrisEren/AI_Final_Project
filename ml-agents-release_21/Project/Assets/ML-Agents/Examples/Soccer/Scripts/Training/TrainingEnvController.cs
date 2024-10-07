@@ -7,7 +7,7 @@ public class TrainingEnvController : MonoBehaviour
     [System.Serializable]
     public class PlayerInfo
     {
-        public AgentSoccer Agent;
+        public AgentSoccers Agent;
         [HideInInspector]
         public Vector3 StartingPos;
         [HideInInspector]

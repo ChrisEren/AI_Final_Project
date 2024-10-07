@@ -3,16 +3,17 @@ using UnityEngine;
 public abstract class SoccerBot : MonoBehaviour
 {
     public Team team;
-    public float moveSpeed = 5f;
-    public float rotateSpeed = 100f;
     public float kickPower = 2000f;
+    public float rotateSpeed = 100f;
 
+    protected float m_LateralSpeed;
+    protected float m_ForwardSpeed;
+    protected float m_KickPower;
     protected Rigidbody botRb;
     protected TrainingEnvController envController;
     protected GameObject ball;
     protected SoccerSettings soccerSettings;
 
-    protected float m_KickPower;
     public Vector3 initialPos;
     public float rotSign;
 
@@ -30,38 +31,57 @@ public abstract class SoccerBot : MonoBehaviour
         envController = GetComponentInParent<TrainingEnvController>();
         ball = envController?.ball;
         soccerSettings = FindObjectOfType<SoccerSettings>();
-        if (soccerSettings != null)
-        {
-            moveSpeed = soccerSettings.agentRunSpeed;
-        }
 
         SetTeamAndPosition();
+        InitializeSpeedSettings();
+    }
+
+    protected void InitializeSpeedSettings()
+    {
+        if (position == Position.Goalie)
+        {
+            m_LateralSpeed = 1.0f;
+            m_ForwardSpeed = 1.0f;
+        }
+        else if (position == Position.Striker)
+        {
+            m_LateralSpeed = 0.3f;
+            m_ForwardSpeed = 1.3f;
+        }
+        else
+        {
+            m_LateralSpeed = 0.3f;
+            m_ForwardSpeed = 1.0f;
+        }
     }
 
     protected void SetTeamAndPosition()
     {
-        // Bot 總是屬於紫隊
         team = Team.Purple;
         initialPos = new Vector3(transform.position.x + 5f, .5f, transform.position.z);
         rotSign = -1f;
-
-        if (position == Position.Goalie)
-        {
-            // 可以在這裡設置守門員特定的屬性
-        }
-        else if (position == Position.Striker)
-        {
-            // 可以在這裡設置前鋒特定的屬性
-        }
     }
 
     public abstract void FixedUpdateBot();
 
     protected void MoveTowards(Vector3 targetPosition)
     {
-        Vector3 moveDirection = (targetPosition - transform.position).normalized;
-        botRb.AddForce(moveDirection * moveSpeed, ForceMode.VelocityChange);
-        m_KickPower = 1f; // 設置踢球力度
+        Vector3 directionToTarget = (targetPosition - transform.position).normalized;
+        Vector3 forward = Vector3.Project(directionToTarget, transform.forward);
+        Vector3 right = Vector3.Project(directionToTarget, transform.right);
+
+        Vector3 moveForce = forward.normalized * m_ForwardSpeed + right.normalized * m_LateralSpeed;
+
+        if (soccerSettings != null)
+        {
+            botRb.AddForce(moveForce * soccerSettings.agentRunSpeed, ForceMode.VelocityChange);
+        }
+        else
+        {
+            botRb.AddForce(moveForce * 10f, ForceMode.VelocityChange); // 默認速度
+        }
+
+        m_KickPower = 1f;
     }
 
     protected void RotateTowards(Vector3 targetPosition)

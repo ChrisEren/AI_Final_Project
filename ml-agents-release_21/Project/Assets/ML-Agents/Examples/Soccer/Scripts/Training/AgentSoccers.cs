@@ -3,14 +3,14 @@ using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
 
+public enum Team
+{
+    Blue = 0,
+    Purple = 1
+}
+
 public class AgentSoccers : Agent
 {
-    public enum Team
-    {
-        Blue = 0,
-        Purple = 1
-    }
-
     public enum Position
     {
         Striker,
@@ -39,11 +39,9 @@ public class AgentSoccers : Agent
 
     EnvironmentParameters m_ResetParams;
 
-    public TrainingEnvController envController;  // 更改這裡
-
     public override void Initialize()
     {
-        envController = GetComponentInParent<TrainingEnvController>();  // 更改這裡
+        TrainingEnvController envController = GetComponentInParent<TrainingEnvController>();
         if (envController != null)
         {
             m_Existential = 1f / envController.MaxEnvironmentSteps;
