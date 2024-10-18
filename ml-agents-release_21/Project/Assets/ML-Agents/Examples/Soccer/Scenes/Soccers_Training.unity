@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44971442, g: 0.499779, b: 0.5756378, a: 1}
+  m_IndirectSpecularColor: {r: 0.44971502, g: 0.49977982, b: 0.57563883, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -137,6 +137,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -209,6 +214,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (19)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -372,6 +382,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -444,6 +459,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -518,6 +538,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -590,6 +615,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -664,6 +694,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -736,6 +771,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -810,6 +850,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -883,6 +928,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -955,6 +1005,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1112,6 +1167,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -1184,6 +1244,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1374,6 +1439,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -1446,6 +1516,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1520,6 +1595,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -1593,6 +1673,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -1665,6 +1750,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SoccerField_Training (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1803,6 +1893,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoccerField_Training (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_RootOrder
@@ -1871,6 +1966,12 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1939017660926318028, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_Model
+      value: 
+      objectReference: {fileID: 5022602860645237092, guid: 8afc507f271eb564ea2e4f2a9d5f4cf6,
+        type: 3}
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_Name
@@ -1931,6 +2032,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7251781442078399814, guid: f36b6cbc9eff3ae4c819648f65579169,
+        type: 3}
+      propertyPath: m_Model
+      value: 
+      objectReference: {fileID: 5022602860645237092, guid: 8afc507f271eb564ea2e4f2a9d5f4cf6,
+        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
