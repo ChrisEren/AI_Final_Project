@@ -151,6 +151,14 @@ public class TrainingEnvController : MonoBehaviour
             m_PurpleAgentGroup.AddGroupReward(1 - (float)m_ResetTimer / MaxEnvironmentSteps);
             m_BlueAgentGroup.AddGroupReward(-1);
         }
+
+        // 記錄比賽結果，根據進球的位置判定勝負
+        if (MatchRecorder.Instance != null)
+        {
+            Vector3 goalPosition = GetOpponentGoalPosition(scoredTeam);
+            MatchRecorder.Instance.RecordGoal(goalPosition);
+        }
+
         m_BlueAgentGroup.EndGroupEpisode();
         m_PurpleAgentGroup.EndGroupEpisode();
         ResetScene();
