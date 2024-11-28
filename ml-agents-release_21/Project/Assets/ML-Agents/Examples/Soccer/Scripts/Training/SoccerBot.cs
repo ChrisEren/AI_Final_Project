@@ -29,14 +29,26 @@ public abstract class SoccerBot : MonoBehaviour
     {
         botRb = GetComponent<Rigidbody>();
         envController = GetComponentInParent<TrainingEnvController>();
-        ball = envController?.ball;
+        if (envController == null)
+        {
+            Debug.LogError($"{name}: TrainingEnvController is null! Bot will not act.");
+            return;
+        }
+
+        ball = envController.ball;
+        if (ball == null)
+        {
+            Debug.LogError($"{name}: Ball reference is null! Bot will not act.");
+            return;
+        }
+
         soccerSettings = FindObjectOfType<SoccerSettings>();
 
         SetTeamAndPosition();
         InitializeSpeedSettings();
     }
 
-    protected void InitializeSpeedSettings()
+    public void InitializeSpeedSettings()
     {
         if (position == Position.Goalie)
         {
@@ -47,11 +59,6 @@ public abstract class SoccerBot : MonoBehaviour
         {
             m_LateralSpeed = 0.3f;
             m_ForwardSpeed = 1.3f;
-        }
-        else
-        {
-            m_LateralSpeed = 0.3f;
-            m_ForwardSpeed = 1.0f;
         }
     }
 

@@ -1,5 +1,5 @@
 using UnityEngine;
-using System;
+using System.Collections.Generic;
 
 public class MatchRecorder : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class MatchRecorder : MonoBehaviour
     [SerializeField] private int totalGames = 0;
     private const int MAX_GAMES = 100;
 
-    private TrainingEnvController envController;
+    private List<TrainingEnvController> envControllers = new List<TrainingEnvController>();
 
     void Awake()
     {
@@ -28,10 +28,10 @@ public class MatchRecorder : MonoBehaviour
 
     void Start()
     {
-        envController = FindObjectOfType<TrainingEnvController>();
-        if (envController == null)
+        envControllers.AddRange(FindObjectsOfType<TrainingEnvController>());
+        if (envControllers.Count == 0)
         {
-            Debug.LogError("MatchRecorder: Cannot find TrainingEnvController!");
+            Debug.LogError("MatchRecorder: No TrainingEnvController instances found!");
         }
     }
 
@@ -56,6 +56,12 @@ public class MatchRecorder : MonoBehaviour
         if (totalGames >= MAX_GAMES)
         {
             LogFinalResults();
+        }
+
+        // Reset all environments
+        foreach (var envController in envControllers)
+        {
+            envController.ResetScene();
         }
     }
 
