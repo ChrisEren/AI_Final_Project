@@ -2,10 +2,12 @@
 # ## ML-Agent Learning (PPO)
 # Contains an implementation of PPO as described in: https://arxiv.org/abs/1707.06347
 
+from collections import defaultdict
 from typing import cast, Type, Union, Dict, Any
 
 import numpy as np
 
+from mlagents_envs.side_channel.stats_side_channel import StatsAggregationMethod
 from mlagents_envs.base_env import BehaviorSpec
 from mlagents_envs.logging_util import get_logger
 from mlagents.trainers.buffer import BufferKey, RewardSignalUtil
@@ -64,34 +66,24 @@ class MAPPOTrainer(OnPolicyTrainer):
         self.seed = seed
         self.shared_critic = self.hyperparameters.shared_critic
         self.policy: TorchPolicy = None  # type: ignore
+        self.optimizer: TorchMAPPOOptimizer = None  # type: ignore
+        self.collected_group_rewards: Dict[str, int] = defaultdict(lambda: 0)
 
     def _process_trajectory(self, trajectory: Trajectory) -> None:
         """
-        處理 trajectory，將其放入更新緩衝區，專注於群體回報的分配。
+        處理 trajectory，將其放入更新緩衝區。
         """
         super()._process_trajectory(trajectory)
-        agent_id = trajectory.agent_id  # 獲取 agent 的唯一 ID
+        agent_id = trajectory.agent_id
 
         agent_buffer_trajectory = trajectory.to_agentbuffer()
 
-        # 更新正規化（Normalization）
+        # 更新正規化
         if self.is_training:
             self.policy.actor.update_normalization(agent_buffer_trajectory)
             self.optimizer.critic.update_normalization(agent_buffer_trajectory)
 
-        # 計算群體回報
-        # 從緩衝區中提取群體回報
-        group_reward = np.sum(agent_buffer_trajectory[BufferKey.GROUP_REWARD])
-
-        # 將群體回報直接分配給所有步驟
-        agent_buffer_trajectory[RewardSignalUtil.rewards_key("group")].extend(
-            [group_reward] * len(agent_buffer_trajectory)  # 每個步驟都使用完整群體回報
-        )
-
-        # 收集統計資料，只追蹤群體回報
-        self.collected_rewards["group"][agent_id] += group_reward
-
-        # 計算值估計 (Value Estimation)
+        # 獲取值估計 (Value Estimation)
         (
             value_estimates,
             value_next,
@@ -103,49 +95,109 @@ class MAPPOTrainer(OnPolicyTrainer):
         )
         if value_memories is not None:
             agent_buffer_trajectory[BufferKey.CRITIC_MEMORY].set(value_memories)
-
+        
         for name, v in value_estimates.items():
-            agent_buffer_trajectory[RewardSignalUtil.value_estimates_key(name)].extend(v)
+            agent_buffer_trajectory[RewardSignalUtil.value_estimates_key(name)].extend(
+                v
+            )
             self._stats_reporter.add_stat(
                 f"Policy/{self.optimizer.reward_signals[name].name.capitalize()} Value Estimate",
-                np.mean(v),
+                np.mean(value_estimates[name]),
             )
 
-        # 使用群體回報計算 GAE 和 Returns
-        bootstrap_value = value_next["group"]
-        local_rewards = agent_buffer_trajectory[
-            RewardSignalUtil.rewards_key("group")
-        ].get_batch()
-        local_value_estimates = agent_buffer_trajectory[
-            RewardSignalUtil.value_estimates_key("group")
-        ].get_batch()
-
-        local_advantage = get_gae(
-            rewards=local_rewards,
-            value_estimates=local_value_estimates,
-            value_next=bootstrap_value,
-            gamma=self.optimizer.reward_signals["group"].gamma,
-            lambd=self.hyperparameters.lambd,
+        # 處理所有 Reward Signal
+        self.collected_rewards["environment"][agent_id] += np.sum(
+            agent_buffer_trajectory[BufferKey.ENVIRONMENT_REWARDS]
         )
-        local_return = local_advantage + local_value_estimates
+        self.collected_group_rewards[agent_id] += np.sum(
+            agent_buffer_trajectory[BufferKey.GROUP_REWARD]
+        )
+        for name, reward_signal in self.optimizer.reward_signals.items():
+            # 獎勵計算
+            evaluate_result = (
+                reward_signal.evaluate(agent_buffer_trajectory) * reward_signal.strength
+            )
+            agent_buffer_trajectory[RewardSignalUtil.rewards_key(name)].extend(
+                evaluate_result
+            )
+            # 報告 Reward 信號統計數據
+            self.collected_rewards[name][agent_id] += np.sum(evaluate_result)
 
-        # 將 GAE 和 Returns 存入緩衝區
-        agent_buffer_trajectory[RewardSignalUtil.returns_key("group")].set(local_return)
-        agent_buffer_trajectory[RewardSignalUtil.advantage_key("group")].set(local_advantage)
+        # 計算 Advantage 和 Returns
+        tmp_advantages = []
+        tmp_returns = []
 
-        # 儲存全域 Advantage 與 Returns
-        agent_buffer_trajectory[BufferKey.ADVANTAGES].set(local_advantage)
-        agent_buffer_trajectory[BufferKey.DISCOUNTED_RETURNS].set(local_return)
+        for name in self.optimizer.reward_signals:
+            bootstrap_value = value_next[name]
+
+            local_rewards = agent_buffer_trajectory[
+                RewardSignalUtil.rewards_key(name)
+            ].get_batch()
+            local_value_estimates = agent_buffer_trajectory[
+                RewardSignalUtil.value_estimates_key(name)
+            ].get_batch()
+
+            # 計算 GAE
+            local_advantage = get_gae(
+                rewards=local_rewards,
+                value_estimates=local_value_estimates,
+                value_next=bootstrap_value,
+                gamma=self.optimizer.reward_signals[name].gamma,
+                lambd=self.hyperparameters.lambd,
+            )
+            local_return = local_advantage + local_value_estimates
+
+            # 儲存至緩衝區
+            agent_buffer_trajectory[RewardSignalUtil.returns_key(name)].set(local_return)
+            agent_buffer_trajectory[RewardSignalUtil.advantage_key(name)].set(
+                local_advantage
+            )
+            tmp_advantages.append(local_advantage)
+            tmp_returns.append(local_return)
+
+        # 將所有 Advantage 和 Returns 整合
+        global_advantages = np.mean(np.array(tmp_advantages, dtype=np.float32), axis=0)
+        global_returns = np.mean(np.array(tmp_returns, dtype=np.float32), axis=0)
+
+        agent_buffer_trajectory[BufferKey.ADVANTAGES].set(global_advantages)
+        agent_buffer_trajectory[BufferKey.DISCOUNTED_RETURNS].set(global_returns)
 
         self._append_to_update_buffer(agent_buffer_trajectory)
 
-        # 如果是終止 trajectory，更新 episode 統計資料
+        # If this was a terminal trajectory, append stats and reset reward collection
         if trajectory.done_reached:
             self._update_end_episode_stats(agent_id, self.optimizer)
+            # Remove dead agents from group reward recording
+            if not trajectory.all_group_dones_reached:
+                self.collected_group_rewards.pop(agent_id)
 
+        # If the whole team is done, average the remaining group rewards.
+        if trajectory.all_group_dones_reached and trajectory.done_reached:
+            self.stats_reporter.add_stat(
+                "Environment/Group Cumulative Reward",
+                self.collected_group_rewards.get(agent_id, 0),
+                aggregation=StatsAggregationMethod.HISTOGRAM,
+            )
+            self.collected_group_rewards.pop(agent_id)
+
+    def _is_ready_update(self):
+        """
+        Returns whether or not the trainer has enough elements to run update model
+        :return: A boolean corresponding to whether or not update_model() can be run
+        """
+        size_of_buffer = self.update_buffer.num_experiences
+        return size_of_buffer > self.hyperparameters.buffer_size
+
+    def end_episode(self) -> None:
+        """
+        A signal that the Episode has ended. The buffer must be reset.
+        Get only called when the academy resets.
+        """
+        super().end_episode()
+        self.collected_group_rewards.clear()
 
     def create_optimizer(self) -> TorchOptimizer:
-        return TorchPPOOptimizer(  # type: ignore
+        return TorchMAPPOOptimizer(  # type: ignore
             cast(TorchPolicy, self.policy), self.trainer_settings  # type: ignore
         )  # type: ignore
 

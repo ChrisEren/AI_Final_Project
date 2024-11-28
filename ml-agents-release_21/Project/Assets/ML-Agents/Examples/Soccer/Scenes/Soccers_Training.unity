@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44971442, g: 0.499779, b: 0.5756378, a: 1}
+  m_IndirectSpecularColor: {r: 0.44971502, g: 0.49977982, b: 0.57563883, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1705,7 +1705,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 919ff1a437eb44f4d8291877c0e1eb46,
+      objectReference: {fileID: 5022602860645237092, guid: 1df2140f91f55934085d9425c001ea7b,
         type: 3}
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1771,7 +1771,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 919ff1a437eb44f4d8291877c0e1eb46,
+      objectReference: {fileID: 5022602860645237092, guid: 1df2140f91f55934085d9425c001ea7b,
         type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

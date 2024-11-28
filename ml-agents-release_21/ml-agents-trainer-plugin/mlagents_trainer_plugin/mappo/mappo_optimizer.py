@@ -1,4 +1,4 @@
-from typing import Dict, cast
+from typing import Dict, cast, List
 import attr
 
 from mlagents.torch_utils import torch, default_device
@@ -12,6 +12,11 @@ from mlagents.trainers.settings import (
     TrainerSettings,
     OnPolicyHyperparamSettings,
     ScheduleType,
+    RewardSignalType, 
+    RewardSignalSettings
+)
+from mlagents.trainers.torch_entities.components.reward_providers.extrinsic_reward_provider import (
+    ExtrinsicRewardProvider,
 )
 from mlagents.trainers.torch_entities.networks import ValueNetwork
 from mlagents.trainers.torch_entities.agent_action import AgentAction
@@ -36,18 +41,29 @@ class TorchMAPPOOptimizer(TorchOptimizer):
     def __init__(self, policy: TorchPolicy, trainer_settings: TrainerSettings):
         super().__init__(policy, trainer_settings)
 
-        # 初始化 Reward Signal 的名稱，只使用 "group"
-        reward_signal_names = ["group"]
+        # 初始化 Reward Signals
+        reward_signal_configs = trainer_settings.reward_signals
+        reward_signal_names = [key.value for key in reward_signal_configs.keys()]
 
-        # Reward Signal 設定
-        self.reward_signals = {
-            "group": trainer_settings.reward_signals["group"]
-        }  # 使用設定中對應的群體信號
-        self.stream_names = reward_signal_names
+        self.hyperparameters: MAPPOSettings = cast(
+            MAPPOSettings, trainer_settings.hyperparameters
+        )
 
-        # 初始化 Critic（可選共享或獨立）
+        for reward_type, reward_config in reward_signal_configs.items():
+            if reward_type == RewardSignalType.EXTRINSIC:
+                # 使用 MA-POCA 的正確初始化方式
+                self.reward_signals[reward_type.value] = ExtrinsicRewardProvider(
+                    policy.behavior_spec,  # 這是 BehaviorSpec
+                    reward_config,         # 這是 RewardSignalSettings
+                )
+            else:
+                raise ValueError(f"Unsupported reward signal type: {reward_type}")
+
+        self.stream_names = list(self.reward_signals.keys())
+
+        # 初始化 Critic
         params = list(self.policy.actor.parameters())
-        if trainer_settings.hyperparameters.shared_critic:
+        if self.hyperparameters.shared_critic:
             self._critic = policy.actor
         else:
             self._critic = ValueNetwork(
@@ -58,39 +74,36 @@ class TorchMAPPOOptimizer(TorchOptimizer):
             self._critic.to(default_device())
             params += list(self._critic.parameters())
 
-        # 設定學習率衰減、epsilon 和 beta 的計算
+        # 初始化學習率、epsilon 和 beta 衰減
         self.decay_learning_rate = ModelUtils.DecayedValue(
-            trainer_settings.hyperparameters.learning_rate_schedule,
-            trainer_settings.hyperparameters.learning_rate,
+            self.hyperparameters.learning_rate_schedule,
+            self.hyperparameters.learning_rate,
             1e-10,
-            trainer_settings.max_steps,
+            self.trainer_settings.max_steps,
         )
         self.decay_epsilon = ModelUtils.DecayedValue(
-            trainer_settings.hyperparameters.epsilon_schedule,
-            trainer_settings.hyperparameters.epsilon,
+            self.hyperparameters.epsilon_schedule,
+            self.hyperparameters.epsilon,
             0.1,
-            trainer_settings.max_steps,
+            self.trainer_settings.max_steps,
         )
         self.decay_beta = ModelUtils.DecayedValue(
-            trainer_settings.hyperparameters.beta_schedule,
-            trainer_settings.hyperparameters.beta,
+            self.hyperparameters.beta_schedule,
+            self.hyperparameters.beta,
             1e-5,
-            trainer_settings.max_steps,
+            self.trainer_settings.max_steps,
         )
 
-        # 初始化優化器
         self.optimizer = torch.optim.Adam(
-            params, lr=trainer_settings.hyperparameters.learning_rate
+            params, lr=self.trainer_settings.hyperparameters.learning_rate
         )
-
-        # 更新損失名稱對應
         self.stats_name_to_update_name = {
             "Losses/Value Loss": "value_loss",
             "Losses/Policy Loss": "policy_loss",
         }
 
         self.stream_names = list(self.reward_signals.keys())
-
+    
     @property
     def critic(self):
         return self._critic
