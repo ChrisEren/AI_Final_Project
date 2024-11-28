@@ -196,11 +196,13 @@ public class TrainingEnvController : MonoBehaviour
     {
         if (scoredTeam == Team.Blue)
         {
+            MatchRecorder.Instance.RecordGoal(GetOpponentGoalPosition(Team.Purple));
             m_BlueAgentGroup.AddGroupReward(1.0f);
             m_PurpleAgentGroup.AddGroupReward(-1.0f);
         }
         else
         {
+            MatchRecorder.Instance.RecordGoal(GetOpponentGoalPosition(Team.Blue));
             m_PurpleAgentGroup.AddGroupReward(1.0f);
             m_BlueAgentGroup.AddGroupReward(-1.0f);
         }

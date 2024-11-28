@@ -34,25 +34,20 @@ class MAPPOSettings(OnPolicyHyperparamSettings):
 
 class TorchMAPPOOptimizer(TorchOptimizer):
     def __init__(self, policy: TorchPolicy, trainer_settings: TrainerSettings):
-        """
-        Takes a Policy and a Dict of trainer parameters and creates an Optimizer around the policy.
-        The PPO optimizer has a value estimator and a loss function.
-        :param policy: A TorchPolicy object that will be updated by this PPO Optimizer.
-        :param trainer_params: Trainer parameters dictionary that specifies the
-        properties of the trainer.
-        """
-        # Create the graph here to give more granular control of the TF graph to the Optimizer.
-
         super().__init__(policy, trainer_settings)
-        reward_signal_configs = trainer_settings.reward_signals
-        reward_signal_names = [key.value for key, _ in reward_signal_configs.items()]
 
-        self.hyperparameters: MAPPOSettings = cast(
-            MAPPOSettings, trainer_settings.hyperparameters
-        )
+        # 初始化 Reward Signal 的名稱，只使用 "group"
+        reward_signal_names = ["group"]
 
+        # Reward Signal 設定
+        self.reward_signals = {
+            "group": trainer_settings.reward_signals["group"]
+        }  # 使用設定中對應的群體信號
+        self.stream_names = reward_signal_names
+
+        # 初始化 Critic（可選共享或獨立）
         params = list(self.policy.actor.parameters())
-        if self.hyperparameters.shared_critic:
+        if trainer_settings.hyperparameters.shared_critic:
             self._critic = policy.actor
         else:
             self._critic = ValueNetwork(
@@ -63,28 +58,32 @@ class TorchMAPPOOptimizer(TorchOptimizer):
             self._critic.to(default_device())
             params += list(self._critic.parameters())
 
+        # 設定學習率衰減、epsilon 和 beta 的計算
         self.decay_learning_rate = ModelUtils.DecayedValue(
-            self.hyperparameters.learning_rate_schedule,
-            self.hyperparameters.learning_rate,
+            trainer_settings.hyperparameters.learning_rate_schedule,
+            trainer_settings.hyperparameters.learning_rate,
             1e-10,
-            self.trainer_settings.max_steps,
+            trainer_settings.max_steps,
         )
         self.decay_epsilon = ModelUtils.DecayedValue(
-            self.hyperparameters.epsilon_schedule,
-            self.hyperparameters.epsilon,
+            trainer_settings.hyperparameters.epsilon_schedule,
+            trainer_settings.hyperparameters.epsilon,
             0.1,
-            self.trainer_settings.max_steps,
+            trainer_settings.max_steps,
         )
         self.decay_beta = ModelUtils.DecayedValue(
-            self.hyperparameters.beta_schedule,
-            self.hyperparameters.beta,
+            trainer_settings.hyperparameters.beta_schedule,
+            trainer_settings.hyperparameters.beta,
             1e-5,
-            self.trainer_settings.max_steps,
+            trainer_settings.max_steps,
         )
 
+        # 初始化優化器
         self.optimizer = torch.optim.Adam(
-            params, lr=self.trainer_settings.hyperparameters.learning_rate
+            params, lr=trainer_settings.hyperparameters.learning_rate
         )
+
+        # 更新損失名稱對應
         self.stats_name_to_update_name = {
             "Losses/Value Loss": "value_loss",
             "Losses/Policy Loss": "policy_loss",
