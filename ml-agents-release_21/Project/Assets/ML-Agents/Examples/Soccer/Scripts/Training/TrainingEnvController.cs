@@ -44,7 +44,7 @@ public class TrainingEnvController : MonoBehaviour
     private SimpleMultiAgentGroup m_BlueAgentGroup;
     private SimpleMultiAgentGroup m_PurpleAgentGroup;
 
-    private int m_ResetTimer;
+    private int m_StepCount;
 
     [HideInInspector]
     public int environmentIndex;
@@ -111,7 +111,7 @@ public class TrainingEnvController : MonoBehaviour
 
     void FixedUpdate()
     {
-        m_ResetTimer += 1;
+        m_StepCount++;
 
         if (ball != null && !IsInValidRange(ball.transform.localPosition))
         {
@@ -123,18 +123,11 @@ public class TrainingEnvController : MonoBehaviour
         {
             botInfo.Bot?.FixedUpdateBot();
         }
-
-        if (m_ResetTimer >= MaxEnvironmentSteps && MaxEnvironmentSteps > 0)
-        {
-            m_BlueAgentGroup.GroupEpisodeInterrupted();
-            m_PurpleAgentGroup.GroupEpisodeInterrupted();
-            ResetScene();
-        }
     }
 
     public void ResetScene()
     {
-        m_ResetTimer = 0;
+        m_StepCount = 0;
 
         foreach (var item in AgentsList)
         {
@@ -204,14 +197,14 @@ public class TrainingEnvController : MonoBehaviour
         if (scoredTeam == Team.Blue)
         {
             MatchRecorder.Instance.RecordGoal(GetOpponentGoalPosition(Team.Purple));
-            m_BlueAgentGroup.AddGroupReward(1 - (float)m_ResetTimer / MaxEnvironmentSteps);
-            m_PurpleAgentGroup.AddGroupReward(-1);
+            m_BlueAgentGroup.AddGroupReward(1.0f);
+            m_PurpleAgentGroup.AddGroupReward(-1.0f);
         }
         else
         {
             MatchRecorder.Instance.RecordGoal(GetOpponentGoalPosition(Team.Blue));
-            m_PurpleAgentGroup.AddGroupReward(1 - (float)m_ResetTimer / MaxEnvironmentSteps);
-            m_BlueAgentGroup.AddGroupReward(-1);
+            m_PurpleAgentGroup.AddGroupReward(1.0f);
+            m_BlueAgentGroup.AddGroupReward(-1.0f);
         }
 
         m_BlueAgentGroup.EndGroupEpisode();
