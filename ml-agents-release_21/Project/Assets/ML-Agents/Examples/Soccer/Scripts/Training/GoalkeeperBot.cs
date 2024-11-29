@@ -2,11 +2,15 @@ using UnityEngine;
 
 public class GoalkeeperBot : SoccerBot
 {
-    public float goalieRange = 4f; // 降低守門範圍
+    public float goalieRange = 5f;
 
     public override void FixedUpdateBot()
     {
-        if (ball == null || envController == null) return;
+        if (ball == null || envController == null)
+        {
+            Debug.LogWarning($"{name}: Ball or EnvController is null! Action skipped.");
+            return;
+        }
 
         Vector3 ballPosition = ball.transform.position;
         Vector3 ownGoalPosition = envController.GetOwnGoalPosition(team);
@@ -17,25 +21,21 @@ public class GoalkeeperBot : SoccerBot
         RotateTowards(ballPosition);
     }
 
+
     private Vector3 CalculateIdealPosition(Vector3 ballPosition, Vector3 ownGoalPosition)
     {
         Vector3 goalToBall = ballPosition - ownGoalPosition;
         goalToBall.y = 0; // 忽略垂直差異
 
-        // 加入隨機偏移
-        float randomOffset = Random.Range(-0.5f, 0.5f);
-        Vector3 goalLinePosition = ownGoalPosition +
-            Vector3.ProjectOnPlane(goalToBall, Vector3.right).normalized * (goalieRange + randomOffset);
+        Vector3 goalLinePosition = ownGoalPosition + Vector3.ProjectOnPlane(goalToBall, Vector3.right).normalized * goalieRange;
 
-        // 限制守門員在球門區域內移動
         goalLinePosition.x = ownGoalPosition.x;
-        goalLinePosition.z = Mathf.Clamp(goalLinePosition.z, ownGoalPosition.z - 3f, ownGoalPosition.z + 3f);
+        goalLinePosition.z = Mathf.Clamp(goalLinePosition.z, ownGoalPosition.z - 3.5f, ownGoalPosition.z + 3.5f);
 
-        // 調整向前衝的條件
-        if (Vector3.Distance(ballPosition, ownGoalPosition) < 8f &&
-            Mathf.Abs(ballPosition.x - ownGoalPosition.x) < 4f)
+        if (Vector3.Distance(ballPosition, ownGoalPosition) < 10f &&
+            Mathf.Abs(ballPosition.x - ownGoalPosition.x) < 5f)
         {
-            goalLinePosition += (ballPosition - ownGoalPosition).normalized * 1.5f;
+            goalLinePosition += (ballPosition - ownGoalPosition).normalized * 2f;
         }
 
         return goalLinePosition;

@@ -2,55 +2,53 @@ using UnityEngine;
 
 public class StrikerBot : SoccerBot
 {
-    public float repositionDistance = 5f; // 增加重新定位距離
+    public float repositionDistance = 20f;
 
     public override void FixedUpdateBot()
     {
-        if (ball == null || envController == null) return;
+        if (ball == null || envController == null)
+        {
+            Debug.LogWarning($"{name}: Ball or EnvController is null! Action skipped.");
+            return;
+        }
 
         Vector3 ballPosition = ball.transform.position;
-        Vector3 opponentGoalPosition = envController.GetOpponentGoalPosition(team);
+        Vector3 targetPosition;
 
-        Vector3 targetPosition = CalculateTargetPosition(ballPosition, opponentGoalPosition);
+        // 確定前鋒的目標位置
+        if (envController.IsInOwnHalf(ballPosition, team))
+        {
+            // 己方半場，直接追球
+            targetPosition = ballPosition;
+        }
+        else
+        {
+            // 對方半場，瞄準射門點，並檢查是否需要調整
+            targetPosition = CalculateAdjustedTargetPosition(ballPosition);
+        }
 
+        // 移動與旋轉
         MoveTowards(targetPosition);
         RotateTowards(ballPosition);
     }
 
-    private Vector3 CalculateTargetPosition(Vector3 ballPosition, Vector3 opponentGoalPosition)
+    private Vector3 CalculateAdjustedTargetPosition(Vector3 ballPosition)
     {
-        // 加入隨機偏移
-        Vector3 randomOffset = new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f));
+        Vector3 goalPosition = envController.GetOpponentGoalPosition(team);
+        Vector3 directionToGoal = (goalPosition - ballPosition).normalized;
 
-        // 檢查是否在球門和球之間
-        Vector3 goalToBall = ballPosition - opponentGoalPosition;
-        Vector3 goalToBot = transform.position - opponentGoalPosition;
-        float goalToBallDistance = goalToBall.magnitude;
-        float goalToBotDistance = goalToBot.magnitude;
-        float dotProduct = Vector3.Dot(goalToBall.normalized, goalToBot.normalized);
+        // 計算偏移的目標位置
+        Vector3 potentialTarget = ballPosition + directionToGoal * repositionDistance;
 
-        if (dotProduct > 0.95f && goalToBotDistance < goalToBallDistance)
+        // 確保目標位置在場地內有效區域
+        potentialTarget = envController.ClampToField(potentialTarget);
+
+        // 若目標方向與球方向無法形成有效進攻角度，進行側向調整
+        if (Vector3.Dot((potentialTarget - transform.position).normalized, transform.forward) < 0.5f)
         {
-            // 需要重新定位
-            Vector3 perpendicularDirection = Vector3.Cross(goalToBall.normalized, Vector3.up).normalized;
+            potentialTarget += transform.right * repositionDistance * 0.5f;
+        }
 
-            if (Vector3.Dot(perpendicularDirection, transform.position - ballPosition) < 0)
-            {
-                perpendicularDirection = -perpendicularDirection;
-            }
-
-            return ballPosition + goalToBall.normalized * repositionDistance +
-                   perpendicularDirection * repositionDistance + randomOffset;
-        }
-        else if (envController.IsInOwnHalf(ballPosition, team))
-        {
-            // 在己方半場，加入隨機性移動到球的位置
-            return ballPosition + randomOffset;
-        }
-        else
-        {
-            // 在對方半場，射門位置加入隨機性
-            return ballPosition + (opponentGoalPosition - ballPosition).normalized * 2f + randomOffset;
-        }
+        return potentialTarget;
     }
 }

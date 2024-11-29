@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44971502, g: 0.49977982, b: 0.57563883, a: 1}
+  m_IndirectSpecularColor: {r: 0.44971442, g: 0.499779, b: 0.5756378, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -140,7 +140,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -307,7 +307,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -385,7 +385,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -463,7 +463,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -541,7 +541,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -619,7 +619,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -943,7 +943,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1021,7 +1021,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1099,7 +1099,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1177,7 +1177,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
@@ -1255,7 +1255,7 @@ PrefabInstance:
     - target: {fileID: 4581198203561213962, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7014933322707254967, guid: f36b6cbc9eff3ae4c819648f65579169,
         type: 3}

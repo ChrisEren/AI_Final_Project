@@ -1186,7 +1186,7 @@ MonoBehaviour:
   initialPos: {x: 0, y: 0, z: 0}
   rotSign: 0
   position: 1
-  goalieRange: 4
+  goalieRange: 5
 --- !u!1 &1654989963369502583
 GameObject:
   m_ObjectHideFlags: 0
@@ -1497,7 +1497,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 1df2140f91f55934085d9425c001ea7b, type: 3}
   m_InferenceDevice: 2
   m_BehaviorType: 0
   m_BehaviorName: SoccerTwos
@@ -2193,7 +2193,7 @@ MonoBehaviour:
   initialPos: {x: 0, y: 0, z: 0}
   rotSign: 0
   position: 0
-  repositionDistance: 5
+  repositionDistance: 3
 --- !u!1 &3267862736976544605
 GameObject:
   m_ObjectHideFlags: 0
@@ -2881,7 +2881,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 1df2140f91f55934085d9425c001ea7b, type: 3}
   m_InferenceDevice: 2
   m_BehaviorType: 0
   m_BehaviorName: SoccerTwos
