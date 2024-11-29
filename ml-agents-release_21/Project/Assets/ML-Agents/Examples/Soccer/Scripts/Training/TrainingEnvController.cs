@@ -1,3 +1,4 @@
+using Google.Protobuf.WellKnownTypes;
 using System.Collections.Generic;
 using Unity.MLAgents;
 using UnityEngine;
@@ -45,6 +46,11 @@ public class TrainingEnvController : MonoBehaviour
     private SimpleMultiAgentGroup m_PurpleAgentGroup;
 
     private int m_ResetTimer;
+
+    private float fieldMinX = -1650f;
+    private float fieldMaxX = 1650f;
+    private float fieldMinZ = -610f;
+    private float fieldMaxZ = 610f;
 
     [HideInInspector]
     public int environmentIndex;
@@ -217,5 +223,12 @@ public class TrainingEnvController : MonoBehaviour
         m_BlueAgentGroup.EndGroupEpisode();
         m_PurpleAgentGroup.EndGroupEpisode();
         ResetScene();
+    }
+
+    public Vector3 ClampToField(Vector3 position)
+    {
+        float clampedX = Mathf.Clamp(position.x, fieldMinX, fieldMaxX);
+        float clampedZ = Mathf.Clamp(position.z, fieldMinZ, fieldMaxZ);
+        return new Vector3(clampedX, position.y, clampedZ);
     }
 }
