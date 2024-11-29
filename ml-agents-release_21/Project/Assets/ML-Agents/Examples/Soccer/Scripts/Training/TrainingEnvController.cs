@@ -108,7 +108,7 @@ public class TrainingEnvController : MonoBehaviour
             //}
 
             // 確保 Bot 的速度設置完成
-            item.Bot.InitializeSpeedSettings();
+            //item.Bot.InitializeSpeedSettings();
         }
 
         ResetScene();
