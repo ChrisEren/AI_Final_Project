@@ -67,7 +67,7 @@ class MAPPOTrainer(OnPolicyTrainer):
         self.shared_critic = self.hyperparameters.shared_critic
         self.policy: TorchPolicy = None  # type: ignore
         self.optimizer: TorchMAPPOOptimizer = None  # type: ignore
-        self.collected_group_rewards: Dict[str, int] = defaultdict()
+        self.collected_group_rewards: Dict[str, int] = defaultdict(lambda: 0)
 
     def _process_trajectory(self, trajectory: Trajectory) -> None:
         """
