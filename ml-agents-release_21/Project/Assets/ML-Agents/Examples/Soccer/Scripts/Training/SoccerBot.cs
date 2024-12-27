@@ -85,7 +85,7 @@ public abstract class SoccerBot : MonoBehaviour
         }
         else
         {
-            botRb.AddForce(moveForce * 10f, ForceMode.VelocityChange); // 默認速度
+            botRb.AddForce(moveForce * 10f, ForceMode.VelocityChange);
         }
 
         m_KickPower = 1f;
