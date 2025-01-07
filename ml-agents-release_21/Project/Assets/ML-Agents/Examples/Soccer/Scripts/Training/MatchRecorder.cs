@@ -14,6 +14,7 @@ public class MatchRecorder : MonoBehaviour
 
     void Awake()
     {
+        // 確保Singleton模式
         if (Instance == null)
         {
             Instance = this;
@@ -38,7 +39,7 @@ public class MatchRecorder : MonoBehaviour
     {
         if (totalGames >= MAX_GAMES) return;
 
-        // 球進入右側球門(x > 0)，藍隊得分；球進入左側球門(x < 0)，紫隊得分
+        // 修正邏輯：球進入右側球門(x > 0)，藍隊得分；球進入左側球門(x < 0)，紫隊得分
         if (goalPosition.x > 0)
         {
             purpleTeamWins++; // 紫色球門被進球，藍隊獲勝
@@ -49,6 +50,7 @@ public class MatchRecorder : MonoBehaviour
         }
 
         totalGames++;
+        LogMatchStats();
 
         if (totalGames >= MAX_GAMES)
         {
@@ -60,6 +62,12 @@ public class MatchRecorder : MonoBehaviour
         {
             envController.ResetScene();
         }
+    }
+
+
+    private void LogMatchStats()
+    {
+        Debug.Log($"場次 {totalGames}/{MAX_GAMES} - 藍隊勝場: {blueTeamWins}, 紫隊勝場: {purpleTeamWins}");
     }
 
     private void LogFinalResults()

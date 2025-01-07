@@ -29,7 +29,7 @@ public class TrainingEnvController : MonoBehaviour
     }
 
     [Tooltip("MaxEnvironmentSteps")]
-    public int MaxEnvironmentSteps = 5000;
+    public int MaxEnvironmentSteps = 25000;
 
     public GameObject ball;
     [HideInInspector]
@@ -73,10 +73,12 @@ public class TrainingEnvController : MonoBehaviour
             if (item.Agent.team == Team.Blue)
             {
                 m_BlueAgentGroup.RegisterAgent(item.Agent);
+                //Debug.Log($"Agent {item.Agent.name} registered to Blue team.");
             }
             else if (item.Agent.team == Team.Purple)
             {
                 m_PurpleAgentGroup.RegisterAgent(item.Agent);
+                //Debug.Log($"Agent {item.Agent.name} registered to Purple team.");
             }
         }
 
@@ -85,6 +87,19 @@ public class TrainingEnvController : MonoBehaviour
             item.StartingPos = item.Bot.transform.localPosition;
             item.StartingRot = item.Bot.transform.localRotation;
             item.Rb = item.Bot.GetComponent<Rigidbody>();
+
+            //if (item.Bot.team == Team.Blue)
+            //{
+            //    Debug.Log($"Bot {item.Bot.name} registered to Blue team.");
+            //}
+            //else if (item.Bot.team == Team.Purple)
+            //{
+            //    Debug.Log($"Bot {item.Bot.name} registered to Purple team.");
+            //}
+            //else
+            //{
+            //    Debug.LogWarning($"Bot {item.Bot.name} has an undefined team!");
+            //}
 
             // 確保 Bot 的速度設置完成
             item.Bot.InitializeSpeedSettings();
