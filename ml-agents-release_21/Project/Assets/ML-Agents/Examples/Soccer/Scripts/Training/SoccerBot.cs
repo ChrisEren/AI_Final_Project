@@ -31,14 +31,12 @@ public abstract class SoccerBot : MonoBehaviour
         envController = GetComponentInParent<TrainingEnvController>();
         if (envController == null)
         {
-            Debug.LogError($"{name}: TrainingEnvController is null! Bot will not act.");
             return;
         }
 
         ball = envController.ball;
         if (ball == null)
         {
-            Debug.LogError($"{name}: Ball reference is null! Bot will not act.");
             return;
         }
 
@@ -85,7 +83,7 @@ public abstract class SoccerBot : MonoBehaviour
         }
         else
         {
-            botRb.AddForce(moveForce * 10f, ForceMode.VelocityChange); // 默認速度
+            botRb.AddForce(moveForce * 10f, ForceMode.VelocityChange);
         }
 
         m_KickPower = 1f;

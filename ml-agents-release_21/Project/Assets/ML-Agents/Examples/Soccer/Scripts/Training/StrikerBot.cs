@@ -8,7 +8,6 @@ public class StrikerBot : SoccerBot
     {
         if (ball == null || envController == null)
         {
-            Debug.LogWarning($"{name}: Ball or EnvController is null! Action skipped.");
             return;
         }
 
@@ -28,5 +27,4 @@ public class StrikerBot : SoccerBot
         MoveTowards(targetPosition);
         RotateTowards(ballPosition);
     }
-
 }

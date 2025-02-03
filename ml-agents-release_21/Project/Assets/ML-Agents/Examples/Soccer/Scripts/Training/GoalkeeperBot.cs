@@ -8,7 +8,6 @@ public class GoalkeeperBot : SoccerBot
     {
         if (ball == null || envController == null)
         {
-            Debug.LogWarning($"{name}: Ball or EnvController is null! Action skipped.");
             return;
         }
 

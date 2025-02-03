@@ -73,12 +73,10 @@ public class TrainingEnvController : MonoBehaviour
             if (item.Agent.team == Team.Blue)
             {
                 m_BlueAgentGroup.RegisterAgent(item.Agent);
-                //Debug.Log($"Agent {item.Agent.name} registered to Blue team.");
             }
             else if (item.Agent.team == Team.Purple)
             {
                 m_PurpleAgentGroup.RegisterAgent(item.Agent);
-                //Debug.Log($"Agent {item.Agent.name} registered to Purple team.");
             }
         }
 
@@ -87,19 +85,6 @@ public class TrainingEnvController : MonoBehaviour
             item.StartingPos = item.Bot.transform.localPosition;
             item.StartingRot = item.Bot.transform.localRotation;
             item.Rb = item.Bot.GetComponent<Rigidbody>();
-
-            //if (item.Bot.team == Team.Blue)
-            //{
-            //    Debug.Log($"Bot {item.Bot.name} registered to Blue team.");
-            //}
-            //else if (item.Bot.team == Team.Purple)
-            //{
-            //    Debug.Log($"Bot {item.Bot.name} registered to Purple team.");
-            //}
-            //else
-            //{
-            //    Debug.LogWarning($"Bot {item.Bot.name} has an undefined team!");
-            //}
 
             // 確保 Bot 的速度設置完成
             item.Bot.InitializeSpeedSettings();
@@ -118,7 +103,7 @@ public class TrainingEnvController : MonoBehaviour
             ResetBall();
         }
 
-        // 確保所有的 Bot 都執行行動
+        // 確保所有的 Bot 都行動
         foreach (var botInfo in BotsList)
         {
             botInfo.Bot?.FixedUpdateBot();
@@ -198,12 +183,10 @@ public class TrainingEnvController : MonoBehaviour
         {
             MatchRecorder.Instance.RecordGoal(GetOpponentGoalPosition(Team.Purple));
             m_BlueAgentGroup.AddGroupReward(1.0f);
-            m_PurpleAgentGroup.AddGroupReward(-1.0f);
         }
         else
         {
             MatchRecorder.Instance.RecordGoal(GetOpponentGoalPosition(Team.Blue));
-            m_PurpleAgentGroup.AddGroupReward(1.0f);
             m_BlueAgentGroup.AddGroupReward(-1.0f);
         }
 
